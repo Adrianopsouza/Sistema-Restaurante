@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>📊 Sistema Financeiro</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    :root {
+      --cor-primaria: #6A057F; /* Roxo Escuro */
+      --cor-secundaria: #8E24AA; /* Roxo Claro */
+      --cor-vendas: #28a745;    /* Verde */
+      --cor-despesas: #dc3545;  /* Vermelho */
+      --cor-lucro: #48A9A6;     /* Verde Menta */
+      --cor-fundo: #f0f2f5;
+      --cor-card: #ffffff;
+      --cor-texto: #333333;
+      --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    body {
+      font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.6;
+    }
+    
+    header {
+      text-align: center;
+    }
+    
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 20px;
+      background: var(--cor-card);
+      border-radius: 12px;
+      box-shadow: var(--sombra);
+    }
+    
+    h2 {
+      border-bottom: 2px solid #e9ecef;
+      padding-bottom: 10px;
+      margin-top: 30px;
+      color: var(--cor-secundaria);
+    }
+    
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .card {
+      flex: 1;
+      padding: 20px;
+      background: var(--cor-card);
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+      font-size: 18px;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .card strong {
+      display: block;
+      font-size: 1.2em;
+      margin-bottom: 8px;
+    }
+    
+    #totalVendas { color: var(--cor-vendas); }
+    #totalDespesas { color: var(--cor-despesas); }
+    #lucro { color: var(--cor-lucro); }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 150px;
+      gap: 10px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    
+    form input, form select, form button {
+      padding: 10px;
+      border: 1px solid #ced4da;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    
+    form button {
+      background: var(--cor-secundaria);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    
+    form button:hover {
+      background: var(--cor-primaria);
+    }
+
+    #formDespesa {
+      grid-template-columns: 2fr 1fr 150px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: var(--cor-card);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    table th, table td {
+      padding: 12px 15px;
+      text-align: center;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    table th:first-child, table td:first-child {
+        width: 30px;
+    }
+    
+    table th {
+      background: #e9ecef;
+      color: var(--cor-texto);
+      font-weight: bold;
+    }
+    
+    .export-btn, .delete-selected-btn, .delete-all-btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .export-btn { 
+      background: var(--cor-primaria);
+    }
+    .export-btn:hover {
+      background: var(--cor-secundaria); 
+    }
+    
+    .delete-btn {
+      background: var(--cor-despesas);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .delete-btn:hover { background: #c82333; }
+
+    .delete-selected-btn {
+      background: var(--cor-despesas);
+    }
+
+    .delete-selected-btn:hover {
+      background: #c82333;
+    }
+
+    .delete-all-btn {
+      background: #343a40;
+      margin-left: 10px;
+    }
+
+    .delete-all-btn:hover {
+      background: #495057;
+    }
+    
+    .graficos-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 20px;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .graficos-container > div {
+        flex: 1;
+        min-width: 300px;
+        max-width: calc(50% - 10px);
+        background: var(--cor-card);
+        border-radius: 8px;
+        box-shadow: var(--sombra);
+        box-sizing: border-box;
+    }
+
+    .chart-wrapper {
+        position: relative;
+        height: 350px;
+        width: 100%;
+    }
+
+    .chart-wrapper canvas {
+        position: absolute;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    @media (max-width: 768px) {
+        .graficos-container > div {
+            max-width: 100%;
+        }
+        form {
+            grid-template-columns: 1fr;
+        }
+        #formDespesa {
+            grid-template-columns: 1fr;
+        }
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="container">
+      <header>
+    <h1>📊 Sistema Financeiro</h1>
+  </header>
+    <div class="cards">
+      <div class="card">
+        <strong>💰 Vendas</strong><br>
+        R$ <span id="totalVendas">0.00</span>
+      </div>
+      <div class="card">
+        <strong>📉 Despesas</strong><br>
+        R$ <span id="totalDespesas">0.00</span>
+      </div>
+      <div class="card">
+        <strong>📈 Lucro</strong><br>
+        R$ <span id="lucro">0.00</span>
+      </div>
+    </div>
+
+    <h2>Registrar Venda</h2>
+    <form id="formVenda">
+      <input type="number" id="valorVenda" placeholder="Valor da venda (R$)" step="0.01" required>
+      <select id="formaPagamento" required>
+        <option value="">Forma de pagamento</option>
+        <option>Dinheiro</option>
+        <option>Cartão</option>
+        <option>Pix</option>
+      </select>
+      <input type="text" id="descricaoVenda" placeholder="Descrição (opcional)">
+      <button type="submit">Adicionar Venda</button>
+    </form>
+
+    <h2>Registrar Despesa</h2>
+    <form id="formDespesa">
+      <input type="text" id="descricaoDespesa" placeholder="Descrição" required>
+      <input type="number" id="valorDespesa" placeholder="Valor da despesa (R$)" step="0.01" required>
+      <button type="submit">Adicionar Despesa</button>
+    </form>
+
+    <h2>Gráficos Financeiros</h2>
+    <div class="graficos-container">
+      <div class="chart-wrapper">
+        <canvas id="graficoBarras"></canvas>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="graficoPizza"></canvas>
+      </div>
+    </div>
+
+    <h2>Histórico de Vendas</h2>
+    <div>
+      <button class="export-btn" onclick="exportarCSV(vendas, 'vendas.csv')">⬇️ Exportar Vendas</button>
+      <button class="delete-selected-btn" onclick="excluirSelecionados('venda')">Excluir Selecionados</button>
+      <button class="delete-all-btn" onclick="excluirTudo('venda')">Excluir Tudo</button>
+    </div>
+    <table id="tabelaVendas">
+      <thead>
+        <tr>
+          <th><input type="checkbox" id="selectAllVendas" onclick="toggleSelectAll('venda')"></th>
+          <th>Ordem</th>
+          <th>Data</th>
+          <th>Valor (R$)</th>
+          <th>Forma</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        </tbody>
+    </table>
+
+    <h2>Histórico de Despesas</h2>
+    <div>
+      <button class="export-btn" onclick="exportarCSV(despesas, 'despesas.csv')">⬇️ Exportar Despesas</button>
+      <button class="delete-selected-btn" onclick="excluirSelecionados('despesa')">Excluir Selecionados</button>
+      <button class="delete-all-btn" onclick="excluirTudo('despesa')">Excluir Tudo</button>
+    </div>
+    <table id="tabelaDespesas">
+      <thead>
+        <tr>
+          <th><input type="checkbox" id="selectAllDespesas" onclick="toggleSelectAll('despesa')"></th>
+          <th>Ordem</th>
+          <th>Data</th>
+          <th>Descrição</th>
+          <th>Valor (R$)</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        </tbody>
+    </table>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    let vendas = JSON.parse(localStorage.getItem("vendas")) || [];
+    let despesas = JSON.parse(localStorage.getItem("despesas")) || [];
+
+    const totalVendasEl = document.getElementById("totalVendas");
+    const totalDespesasEl = document.getElementById("totalDespesas");
+    const lucroEl = document.getElementById("lucro");
+    const tabelaVendasBody = document.querySelector("#tabelaVendas tbody");
+    const tabelaDespesasBody = document.querySelector("#tabelaDespesas tbody");
+    
+    const ctxBarras = document.getElementById("graficoBarras").getContext("2d");
+    const ctxPizza = document.getElementById("graficoPizza").getContext("2d");
+    
+    let graficoBarras, graficoPizza;
+    
+    function atualizarResumo() {
+      let totalVendas = vendas.reduce((acc, v) => acc + v.valor, 0);
+      let totalDespesas = despesas.reduce((acc, d) => acc + d.valor, 0);
+      let lucro = totalVendas - totalDespesas;
+      totalVendasEl.textContent = totalVendas.toFixed(2);
+      totalDespesasEl.textContent = totalDespesas.toFixed(2);
+      lucroEl.textContent = lucro.toFixed(2);
+    }
+    
+    function atualizarTabelas() {
+      // Vendas
+      tabelaVendasBody.innerHTML = "";
+      vendas.forEach((v, index) => {
+        let row = `<tr>
+          <td><input type="checkbox" class="select-checkbox" data-index="${index}" data-type="venda"></td>
+          <td>#${index + 1}</td>
+          <td>${v.data}</td>
+          <td>${v.valor.toFixed(2)}</td>
+          <td>${v.forma}</td>
+          <td><button class="delete-btn" onclick="excluirItem('venda', ${index})">Excluir</button></td>
+        </tr>`;
+        tabelaVendasBody.innerHTML += row;
+      });
+    
+      // Despesas
+      tabelaDespesasBody.innerHTML = "";
+      despesas.forEach((d, index) => {
+        let row = `<tr>
+          <td><input type="checkbox" class="select-checkbox" data-index="${index}" data-type="despesa"></td>
+          <td>#${index + 1}</td>
+          <td>${d.data}</td>
+          <td>${d.descricao}</td>
+          <td>${d.valor.toFixed(2)}</td>
+          <td><button class="delete-btn" onclick="excluirItem('despesa', ${index})">Excluir</button></td>
+        </tr>`;
+        tabelaDespesasBody.innerHTML += row;
+      });
+    }
+    
+    function atualizarGraficos() {
+      let dias = {};
+      vendas.forEach(v => {
+        let dia = v.data.split(",")[0];
+        dias[dia] = dias[dia] || { vendas: 0, despesas: 0 };
+        dias[dia].vendas += v.valor;
+      });
+      despesas.forEach(d => {
+        let dia = d.data.split(",")[0];
+        dias[dia] = dias[dia] || { vendas: 0, despesas: 0 };
+        dias[dia].despesas += d.valor;
+      });
+    
+      let labels = Object.keys(dias);
+      let dadosVendas = labels.map(l => dias[l].vendas);
+      let dadosDespesas = labels.map(l => dias[l].despesas);
+    
+      const coresBarrasVendas = ['#8E24AA', '#6A057F', '#48A9A6'];
+      const coresBarrasDespesas = ['#DC3545', '#C82333', '#A81F2C'];
+      const coresPizza = ['#8E24AA', '#48A9A6', '#C82333'];
+
+      if (graficoBarras) graficoBarras.destroy();
+      graficoBarras = new Chart(ctxBarras, {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [
+            { 
+              label: "Vendas", 
+              data: dadosVendas, 
+              backgroundColor: coresBarrasVendas,
+              borderColor: 'white',
+              borderWidth: 1 
+            },
+            { 
+              label: "Despesas", 
+              data: dadosDespesas, 
+              backgroundColor: coresBarrasDespesas,
+              borderColor: 'white',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Vendas vs. Despesas por Dia',
+                    font: { size: 16, weight: 'bold' }
+                }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+      });
+    
+      let formas = { Dinheiro: 0, Cartão: 0, Pix: 0 };
+      vendas.forEach(v => formas[v.forma] += v.valor);
+    
+      if (graficoPizza) graficoPizza.destroy();
+      graficoPizza = new Chart(ctxPizza, {
+        type: "pie",
+        data: {
+          labels: Object.keys(formas),
+          datasets: [{
+            data: Object.values(formas),
+            backgroundColor: coresPizza,
+            hoverOffset: 10,
+            borderColor: 'white',
+            borderWidth: 2
+          }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Vendas por Forma de Pagamento',
+                    font: { size: 16, weight: 'bold' }
+                }
+            }
+        }
+      });
+    }
+    
+    function salvarDados() {
+      localStorage.setItem("vendas", JSON.stringify(vendas));
+      localStorage.setItem("despesas", JSON.stringify(despesas));
+    }
+    
+    function excluirItem(tipo, index) {
+      if (confirm(`Tem certeza que deseja excluir ${tipo === 'venda' ? 'esta venda' : 'esta despesa'}?`)) {
+        if (tipo === 'venda') {
+          vendas.splice(index, 1);
+        } else {
+          despesas.splice(index, 1);
+        }
+        salvarDados();
+        atualizarResumo();
+        atualizarTabelas();
+        atualizarGraficos();
+      }
+    }
+    
+    function exportarCSV(dados, nomeArquivo) {
+      if (dados.length === 0) {
+        alert("Nenhum dado para exportar!");
+        return;
+      }
+      let colunas = Object.keys(dados[0]);
+      let linhas = dados.map(obj => colunas.map(c => obj[c]).join(","));
+      let csv = colunas.join(",") + "\n" + linhas.join("\n");
+    
+      let blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      let link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = nomeArquivo;
+      link.click();
+    }
+    
+    document.getElementById("formVenda").addEventListener("submit", e => {
+      e.preventDefault();
+      let valor = parseFloat(document.getElementById("valorVenda").value);
+      let forma = document.getElementById("formaPagamento").value;
+      let data = new Date().toLocaleString();
+      vendas.push({ valor, forma, data });
+      salvarDados();
+      atualizarResumo();
+      atualizarTabelas();
+      atualizarGraficos();
+      e.target.reset();
+    });
+    
+    document.getElementById("formDespesa").addEventListener("submit", e => {
+      e.preventDefault();
+      let descricao = document.getElementById("descricaoDespesa").value;
+      let valor = parseFloat(document.getElementById("valorDespesa").value);
+      let data = new Date().toLocaleString();
+      despesas.push({ descricao, valor, data });
+      salvarDados();
+      atualizarResumo();
+      atualizarTabelas();
+      atualizarGraficos();
+      e.target.reset();
+    });
+    
+    // NOVO CÓDIGO: Verifica se há vendas no localStorage e as adiciona automaticamente
+    function processarVendasDoCaixa() {
+      const vendasParaRegistro = JSON.parse(localStorage.getItem("vendasParaRegistro")) || [];
+      if (vendasParaRegistro.length > 0) {
+        vendas.push(...vendasParaRegistro);
+        localStorage.removeItem("vendasParaRegistro"); // Limpa os dados para não duplicar
+        salvarDados();
+      }
+    }
+    
+    function toggleSelectAll(tipo) {
+        const checkboxes = document.querySelectorAll(`#tabela${tipo === 'venda' ? 'Vendas' : 'Despesas'} .select-checkbox`);
+        const selectAllCheckbox = document.getElementById(`selectAll${tipo === 'venda' ? 'Vendas' : 'Despesas'}`);
+        checkboxes.forEach(checkbox => {
+            checkbox.checked = selectAllCheckbox.checked;
+        });
+    }
+
+    function excluirSelecionados(tipo) {
+      const tabela = document.querySelector(`#tabela${tipo === 'venda' ? 'Vendas' : 'Despesas'}`);
+      const checkboxes = tabela.querySelectorAll('.select-checkbox:checked');
+      if (checkboxes.length === 0) {
+        alert(`Nenhum item de ${tipo} selecionado para exclusão.`);
+        return;
+      }
+      if (confirm(`Tem certeza que deseja excluir os ${checkboxes.length} itens selecionados?`)) {
+        let indicesParaExcluir = Array.from(checkboxes).map(cb => parseInt(cb.dataset.index)).sort((a, b) => b - a);
+        let dados = tipo === 'venda' ? vendas : despesas;
+        indicesParaExcluir.forEach(index => {
+          dados.splice(index, 1);
+        });
+        salvarDados();
+        atualizarResumo();
+        atualizarTabelas();
+        atualizarGraficos();
+      }
+    }
+
+    function excluirTudo(tipo) {
+      if (confirm(`Tem certeza que deseja excluir TODOS os itens de ${tipo}? Esta ação é irreversível.`)) {
+        if (tipo === 'venda') {
+          vendas = [];
+        } else {
+          despesas = [];
+        }
+        salvarDados();
+        atualizarResumo();
+        atualizarTabelas();
+        atualizarGraficos();
+      }
+    }
+
+    // Chama a função ao carregar a página
+    processarVendasDoCaixa();
+    
+    atualizarResumo();
+    atualizarTabelas();
+    atualizarGraficos();
+  </script>
+</body>
+</html>

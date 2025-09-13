@@ -1,0 +1,185 @@
+/* RESET E ESTILO BASE */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f7fa;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2em;
+  color: #333;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* PEDIDOS */
+.pedido {
+  border: 1px solid #e0e0e0;
+  border-left: 5px solid #28a745;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: #f9fff9;
+  transition: transform 0.2s ease;
+}
+
+.pedido:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.pedido h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.2em;
+  color: #28a745;
+}
+
+.pedido ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 10px;
+}
+
+.pedido ul li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dashed #ccc;
+}
+
+.pedido p {
+  margin: 5px 0;
+}
+
+.pedido em {
+  color: #555;
+}
+
+/* TOTAL E PAGAMENTO */
+.total {
+  font-weight: bold;
+  font-size: 1.1em;
+  margin-top: 10px;
+}
+
+select {
+  width: 100%;
+  padding: 8px 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+}
+
+button {
+  width: 100%;
+  background: #28a745;
+  border: none;
+  padding: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #218838;
+}
+
+/* MENSAGEM DE NENHUM PEDIDO */
+#caixa-pedidos p {
+  text-align: center;
+  padding: 20px;
+  font-size: 1.1em;
+  color: #666;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+/* PEDIDOS RECEBIDOS */
+.pedido-recebido {
+  border: 1px solid #e0e0e0;
+  border-left: 5px solid #007bff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: #f0f8ff;
+  transition: transform 0.2s ease;
+}
+
+.pedido-recebido:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.pedido-recebido h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.2em;
+  color: #007bff;
+}
+
+.pedido-recebido ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 10px;
+}
+
+.pedido-recebido ul li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dashed #ccc;
+}
+
+.pedido-recebido p em {
+  color: #555;
+}
+
+.pedido-recebido button {
+  width: 100%;
+  background: #007bff;
+  border: none;
+  padding: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.pedido-recebido button:hover {
+  background: #0056b3;
+}
+
+/* MENSAGEM DE NENHUM PEDIDO */
+#pedidos-recebidos p {
+  text-align: center;
+  padding: 20px;
+  font-size: 1.1em;
+  color: #666;
+}
+

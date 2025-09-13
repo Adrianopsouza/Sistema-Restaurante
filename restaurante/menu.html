@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cardápio - Pedido</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🍽️ Faça seu Pedido</h1>
+
+    <label for="mesa"><strong>Número da mesa:</strong></label>
+    <input type="number" class="mesa" id="mesa" min="1" placeholder="Digite o nº da mesa" required>
+    <hr>
+
+    <div class="item">
+      <div class="info">
+        <span><strong>X-Burguer - R$ 20</strong></span><br>
+        <span class="ingredientes">Pão, hambúrguer, queijo, alface, tomate, molho especial</span>
+      </div>
+      <button onclick="adicionarPedido('X-Burguer', 20)">Adicionar</button>
+    </div>
+
+    <div class="item">
+      <div class="info">
+        <span><strong>Pizza - R$ 35</strong></span><br>
+        <span class="ingredientes">Massa artesanal, molho de tomate, mussarela, orégano</span>
+      </div>
+      <button onclick="adicionarPedido('Pizza', 35)">Adicionar</button>
+    </div>
+
+    <div class="item">
+      <div class="info">
+        <span><strong>Suco - R$ 8</strong></span><br>
+        <span class="ingredientes">Fruta natural da estação + água filtrada</span>
+      </div>
+      <button onclick="adicionarPedido('Suco', 8)">Adicionar</button>
+    </div>
+
+    <hr>
+
+    <h2>Pedido:</h2>
+    <div id="carrinho-container">
+      <ul id="pedido-lista"></ul>
+      <p><strong>Total: R$ <span id="total">0</span></strong></p>
+    </div>
+
+    <label for="observacao"><strong>Observações:</strong></label>
+    <textarea id="observacao" placeholder="Ex: Pizza sem queijo, suco sem gelo..."></textarea>
+
+    <br><br>
+    <button onclick="finalizarPedido()">Enviar Pedido</button>
+  </div>
+
+  <script src="menu.js"></script>
+</body>
+</html>
